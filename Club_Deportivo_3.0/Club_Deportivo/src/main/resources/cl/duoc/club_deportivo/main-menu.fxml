@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="580.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.club_deportivo.controller.MainMenuController">
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <menus>
+                <Menu text="Opciones">
+                    <items>
+                        <MenuItem onAction="#mostrarFormularioRepresentante" text="Ingresar Representante" />
+                        <MenuItem onAction="#mostrarFormularioJugador" text="Ingresar Jugador" />
+                        <MenuItem onAction="#abrirVentanaMostrarDatos" text="Mostrar Datos" />
+                        <MenuItem onAction="#salir" text="Salir" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <StackPane BorderPane.alignment="CENTER">
+            <!-- PANEL INGRESO REPRESENTANTE -->
+            <VBox fx:id="panelRepresentante" alignment="CENTER" maxHeight="260.0" maxWidth="450.0" spacing="15.0" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 10px; -fx-border-color: #cccccc; -fx-border-radius: 10px;" visible="false">
+                <padding>
+                    <Insets bottom="20.0" left="35.0" right="35.0" top="20.0" />
+                </padding>
+                <children>
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Ingreso de Nuevo Representante" />
+                    <GridPane hgap="10.0" vgap="10.0">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="NEVER" minWidth="120.0" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <children>
+                            <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtRepRut" promptText="Ej: 12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Nombre Completo:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtRepNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Teléfono (9 díg.):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtRepTelefono" promptText="Ej: 912345678" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        </children>
+                    </GridPane>
+                    <HBox alignment="CENTER" spacing="15.0">
+                        <children>
+                            <Button onAction="#guardarRepresentante" text="Guardar Representante" />
+                            <Button onAction="#cancelarIngreso" text="Cancelar" />
+                        </children>
+                    </HBox>
+                </children>
+            </VBox>
+
+            <!-- PANEL INGRESO JUGADOR -->
+            <VBox fx:id="panelJugador" alignment="CENTER" maxHeight="510.0" maxWidth="720.0" spacing="12.0" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 10px; -fx-border-color: #cccccc; -fx-border-radius: 10px;" visible="false">
+                <padding>
+                    <Insets bottom="18.0" left="25.0" right="25.0" top="18.0" />
+                </padding>
+                <children>
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Ingreso de Nuevo Jugador" />
+                    <GridPane hgap="10.0" vgap="8.0">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="NEVER" minWidth="115.0" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                            <ColumnConstraints hgrow="NEVER" minWidth="125.0" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <children>
+                            <Label text="Tipo Jugador:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbTipoJugador" maxWidth="Infinity" onAction="#onCambioTipoJugador" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Representante:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbRepresentante" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                            <Label text="Código Ficha:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtCodigoFicha" promptText="6 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Nombre Completo:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtJugNombre" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                            <Label text="País Origen:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtPaisOrigen" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Edad (16-40):" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtEdad" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                            <Label text="Pierna Hábil:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <ComboBox fx:id="cmbPiernaHabil" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                            <Label text="Sueldo Base:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                            <TextField fx:id="txtSueldoBase" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                            <Label text="Bonus Gol:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                            <TextField fx:id="txtBonusGol" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                            <Label text="Bonus Asistencia:" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                            <TextField fx:id="txtBonusAsistencia" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+
+                            <Label text="Goles:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                            <TextField fx:id="txtGoles" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                            <Label text="Asistencias:" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                            <TextField fx:id="txtAsistencias" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+
+                            <Label fx:id="lblEsp1" text="Altura (165-210 cm):" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                            <TextField fx:id="txtEsp1" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                            <Label fx:id="lblEsp2" text="Tipo Guantes:" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                            <TextField fx:id="txtEsp2" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+                        </children>
+                    </GridPane>
+                    <HBox alignment="CENTER" spacing="15.0">
+                        <children>
+                            <Button onAction="#guardarJugador" text="Guardar Jugador" />
+                            <Button onAction="#cancelarIngreso" text="Cancelar" />
+                        </children>
+                    </HBox>
+                </children>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

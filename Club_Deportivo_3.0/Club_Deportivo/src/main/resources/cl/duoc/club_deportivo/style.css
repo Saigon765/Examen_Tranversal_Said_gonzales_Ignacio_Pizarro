@@ -1,0 +1,162 @@
+/* ================= GENERAL ================= */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #eef2f6;
+}
+
+.label {
+    -fx-text-fill: #1e293b;
+}
+
+/* ================= MENÚ SUPERIOR ================= */
+.menu-bar {
+    -fx-background-color: #14532d;
+    -fx-padding: 2px 6px;
+}
+
+.menu-bar .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: #166534;
+}
+
+.context-menu {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.menu-item .label {
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: normal;
+}
+
+.menu-item:hover {
+    -fx-background-color: #dcfce7;
+}
+
+.menu-item:hover .label {
+    -fx-text-fill: #14532d;
+}
+
+/* ================= PANELES DE INGRESO (MAIN MENU) ================= */
+#panelRepresentante,
+#panelJugador {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.12), 12, 0, 0, 4);
+}
+
+/* ================= CAMPOS DE TEXTO Y COMBOS ================= */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 8px;
+    -fx-text-fill: #0f172a;
+}
+
+#txtEditJugId,
+#txtEditRepId {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #475569;
+}
+
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.check-box .box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 3px;
+}
+
+/* ================= BOTONES ================= */
+.button {
+    -fx-background-color: #166534;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #15803d;
+}
+
+#btnVolver {
+    -fx-background-color: #334155;
+}
+
+#btnVolver:hover {
+    -fx-background-color: #1e293b;
+}
+
+/* ================= PESTAÑAS (TABPANE) ================= */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #dde4ec;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-padding: 6px 16px;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #94a3b8;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+}
+
+/* ================= TABLAS (TABLEVIEW) ================= */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1e293b;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 30px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #dcfce7;
+}
